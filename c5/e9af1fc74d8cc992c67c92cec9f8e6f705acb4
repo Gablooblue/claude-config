@@ -1,0 +1,25 @@
+skills/prompt-master/references/patterns.md
+  s_c4959c2b53eb2a::t_c6b1ca81ce3a62 3,12,40,53,64-65,78,81-82
+skills/prompt-master/references/templates.md
+  s_c4959c2b53eb2a::t_c6b1ca81ce3a62 13,21-22,125,127,132-137,139,144-146,149-150,394-483
+skills/prompt-master/SKILL.md
+  s_c4959c2b53eb2a::t_c6b1ca81ce3a62 3-4,11-14,20-29,33,35,68-76,79-105,109-120,124,129-140,144-145,150,193,196,209-212,215-224,245-256,368-385,405,418,427-428,434,456,465-473,499
+skills/prompt-master/README.md
+  s_c4959c2b53eb2a::t_c6b1ca81ce3a62 1,7,89-91,204-207,214,217,246,251,259,267-268,284,288,296,329,344,357-361,366,372,375-376,401-403,421
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "c5e9af1fc74d8cc992c67c92cec9f8e6f705acb4",
+  "prompts": {},
+  "sessions": {
+    "s_c4959c2b53eb2a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "cd9300d5-f420-4b08-9074-d5aafe08a358",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Gab Lopez <gab@mutinyhq.com>"
+    }
+  }
+}
