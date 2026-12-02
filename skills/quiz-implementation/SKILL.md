@@ -11,7 +11,7 @@ Scope lock: this skill READS the repo and WRITES only the ledger file. NEVER mod
 
 ## Step 0 - Repo key and ledger
 
-Derive the repo key (same as explain-pr, so all checkouts share one ledger):
+Derive the repo key (so all checkouts share one ledger):
 
 ```bash
 origin=$(git remote get-url origin 2>/dev/null)
