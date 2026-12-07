@@ -1,5 +1,5 @@
 {
-  "lastUpdated": 1796668674911,
+  "lastUpdated": 1796668880127,
   "skills": [
     {
       "skillId": "morning",
@@ -91,6 +91,13 @@
       "description": "Read this skill before the first step that uses the built-in browser, the browser pane inside the Claude desktop app (also called the in-app browser, the browser pane, Claude's browser, or \"your own browser\"), whose tools are named mcp__Claude_Browser__* when the session runs in the desktop app and mcp__remote-devices__Claude_Browser__* when a cloud session is linked to the person's computer; before those tools are turned on there may be a single enable__mcp__remote-devices__Claude_Browser tool instead. It covers the pane's persistent sign-ins, tabs and preview_start, reading pages as text, site approvals, what the pane cannot open, and what to do when it cannot be reached. It is not for Claude in Chrome (mcp__claude-in-chrome__* tools), which has its own skill, and it does not decide which browser to use.",
       "source": "anthropic-example",
       "updatedAt": "2026-12-02T19:00:20.360987Z"
+    },
+    {
+      "skillId": "artifact-emulator",
+      "name": "artifact-emulator",
+      "description": "See a page, slide deck or design canvas artifact you made, close to how a person will see it: open its files in the real artifact viewer inside this session, then screenshot it and read its console errors with a short Playwright script. Use it when the person asks to see or check how it looks, or when the artifact type's own instructions tell you to check. Where a type's instructions say not to check unless asked, they win. Never a step before saving or publishing, nor a routine after every save. Not for web apps or pages that are not artifacts. Only where your shell runs in Anthropic's cloud (a cloud session, or a chat that has a shell): where it cannot run, its script stops with a one-line reason. Only you see the result.",
+      "source": "anthropic-example",
+      "updatedAt": "2026-12-04T17:00:24.375947Z"
     }
   ]
 }
