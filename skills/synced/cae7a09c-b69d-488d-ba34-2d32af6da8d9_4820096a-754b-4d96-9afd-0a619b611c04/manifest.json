@@ -1,5 +1,5 @@
 {
-  "lastUpdated": 1796745144752,
+  "lastUpdated": 1796745144829,
   "skills": [
     {
       "skillId": "morning",
@@ -99,8 +99,5 @@
       "source": "anthropic-example",
       "updatedAt": "2026-12-04T17:00:24.375947Z"
     }
-  ],
-  "pendingClaims": [
-    "99565:Tue Dec  8 15:52:23 2026/artifact-emulator"
   ]
 }
