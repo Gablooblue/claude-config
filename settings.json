@@ -20,6 +20,15 @@
             "command": "/Users/gab/.git-ai/bin/git-ai checkpoint claude --hook-input stdin"
           }
         ]
+      },
+      {
+        "matcher": "Skill",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "input=$(cat); if printf '%s' \"$input\" | jq -e '((.prompt // \"\") | test(\"pr-review-toolkit:review-pr\")) or ((.tool_input.skill // \"\") | test(\"pr-review-toolkit:review-pr\"))' >/dev/null 2>&1; then d=\"${TMPDIR:-/tmp}/claude-review-pr-verify\"; mkdir -p \"$d\" && touch \"$d/$(printf '%s' \"$input\" | jq -r .session_id)\"; fi; exit 0"
+          }
+        ]
       }
     ],
     "PreToolUse": [
@@ -50,6 +59,26 @@
           {
             "type": "command",
             "command": "cfg=\"$HOME/.claude/CLAUDE.md\"; if [ -L \"$cfg\" ]; then repo=\"$(dirname \"$(readlink -f \"$cfg\")\")\"; (git -C \"$repo\" pull --rebase --autostash --quiet >/dev/null 2>&1 || true) & fi"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "input=$(cat); if printf '%s' \"$input\" | jq -e '((.prompt // \"\") | test(\"pr-review-toolkit:review-pr\")) or ((.tool_input.skill // \"\") | test(\"pr-review-toolkit:review-pr\"))' >/dev/null 2>&1; then d=\"${TMPDIR:-/tmp}/claude-review-pr-verify\"; mkdir -p \"$d\" && touch \"$d/$(printf '%s' \"$input\" | jq -r .session_id)\"; fi; exit 0"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "input=$(cat); f=\"${TMPDIR:-/tmp}/claude-review-pr-verify/$(printf '%s' \"$input\" | jq -r .session_id)\"; if [ -f \"$f\" ]; then rm -f \"$f\"; jq -n '{decision: \"block\", reason: \"Double-check the pr-review-toolkit review before finishing. For EVERY finding: open the cited file and line, confirm the problem really exists in the current code, and confirm this PR caused it (not pre-existing). Drop findings that do not hold up and fix wrong severities or line numbers. Then present the corrected summary, with a short list of findings you removed or changed and why.\"}'; fi; exit 0"
           }
         ]
       }
