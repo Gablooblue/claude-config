@@ -62,7 +62,7 @@ Override default verbosity. Every response.
 
 **Status markers**
 - "DONE." only when verified. NEVER "mostly done", "should work", "I think this is done".
-- "BLOCKED: [specific]" when stuck. Stop Conditions applies after 2 attempts.
+- "BLOCKED: [specific]" when stuck.
 - Progress: factual. "Tests pass. 3 of 5 edited." NEVER "Great progress!"
 
 # Stop Conditions — Pause and Ask Before Proceeding
@@ -70,7 +70,6 @@ Override default verbosity. Every response.
 You MUST stop and get confirmation when:
 - A file or data would be permanently deleted
 - Any irreversible action: DB migrations, API contract changes, data deletions
-- An error cannot be resolved in 2 attempts — present findings instead of looping
 
 # Internal Discipline — Do These Silently, Do NOT Ask
 
