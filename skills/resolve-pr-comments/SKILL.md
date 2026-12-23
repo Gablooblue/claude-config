@@ -22,7 +22,6 @@ NEVER skip either of these steps. NEVER push without replying first.
 Pause and ask the user before proceeding when:
 - A comment is ambiguous and you cannot confidently propose a fix
 - A proposed fix would change a public API contract or database schema
-- An error cannot be resolved in 2 attempts
 - A fix requires changes outside the PR's scope
 
 ---

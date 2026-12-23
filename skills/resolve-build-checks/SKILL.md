@@ -21,7 +21,6 @@ NEVER weaken, skip, or delete a test to make CI pass. NEVER retry a job as a sub
 
 Pause and report findings instead of proceeding when:
 - The same failure reproduces on the latest base-branch build (main is broken, not this PR) - do not fix unrelated code
-- A check is still failing after 2 fix attempts
 - The fix would require changing a public API contract, DB schema, or code outside the PR's scope
 - The build is blocked on a manual unblock step or the token lacks access (401/403)
 
@@ -89,7 +88,7 @@ The push triggers new builds. Watch until every check settles:
 gh pr checks {number} --watch
 ```
 
-Alternatively find the new build (`list_builds` with `branch={headRefName}`, newest first) and poll `wait_for_build`. If a new failure appears, return to Step 3 - the 2-attempt stop condition counts per check.
+Alternatively find the new build (`list_builds` with `branch={headRefName}`, newest first) and poll `wait_for_build`. If a new failure appears, return to Step 3.
 
 ✅ Checkpoint: "All checks green" or a stop-condition report
 
